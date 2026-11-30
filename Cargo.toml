@@ -2,7 +2,15 @@
 name = "cargo-deep-clean"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.88"
+authors = ["Maciej Zielinski <maciej@odra.dev>"]
 description = "Find bloated cargo target directories and `cargo clean` the ones you pick"
+license = "MIT"
+repository = "https://github.com/zie1ony/cargo-deep-clean"
+readme = "README.md"
+keywords = ["cargo", "subcommand", "clean", "target", "disk-space"]
+categories = ["development-tools::cargo-plugins", "command-line-utilities"]
+
 
 [dependencies]
 clap = { version = "4.6.10", features = ["derive"] }

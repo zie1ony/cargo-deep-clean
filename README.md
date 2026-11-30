@@ -8,9 +8,9 @@ digital rain.
 ╔═ CARGO DEEP CLEAN ═══════════════════════════════════════════════════════════════╗
 ║ root /Users/you/workspace                                  39 targets · 42.3 GiB ║
 ╟──────────────────────────────────────────────────────────────────────────────────╢
-║ ▸ [x]    8.3 GiB  ██████████  odra/cspr-name-contracts                   20d ago ║
-║   [x]    7.0 GiB  █████████   odra/liquid-staking-contracts               2d ago ║
-║   [ ]    5.0 GiB  ██████      odra/cargo-odra                            18d ago ║
+║ ▸ [x]    8.3 GiB  ██████████  work/api-server                            20d ago ║
+║   [x]    7.0 GiB  █████████   work/web-app                                2d ago ║
+║   [ ]    5.0 GiB  ██████      oss/my-cli                                 18d ago ║
 ╟───────────────────────────────────────────────────────────────────── 1–16 of 39 ─╢
 ║ selected 38/39  ▸  37.3 GiB to free                                              ║
 ║ ↑↓ move  space toggle  a all  n none  i invert                                   ║
@@ -21,8 +21,10 @@ digital rain.
 ## Install
 
 ```sh
-cargo install --path .
+cargo install cargo-deep-clean
 ```
+
+Needs Rust 1.88 or newer. Developed and tested on macOS.
 
 ## Use
 
@@ -69,3 +71,7 @@ cargo test
 The end-to-end tests build mock crates in a temp directory and run the real
 binary against the real `cargo clean`, including the interactive picker
 through a pseudo-terminal.
+
+## License
+
+[MIT](LICENSE)
