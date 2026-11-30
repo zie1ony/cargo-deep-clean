@@ -51,9 +51,9 @@ struct Args {
 }
 
 fn main() -> ExitCode {
-    // `cargo target-cleaner …` passes the subcommand name as the first argument.
+    // `cargo deep-clean …` passes the subcommand name as the first argument.
     let mut argv: Vec<_> = std::env::args_os().collect();
-    if argv.get(1).is_some_and(|arg| arg == "target-cleaner") {
+    if argv.get(1).is_some_and(|arg| arg == "deep-clean") {
         argv.remove(1);
     }
     let args = Args::parse_from(argv);

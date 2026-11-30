@@ -7,7 +7,7 @@ use std::process::{Command, Output};
 
 use tempfile::TempDir;
 
-const BIN: &str = env!("CARGO_BIN_EXE_cargo-target-cleaner");
+const BIN: &str = env!("CARGO_BIN_EXE_cargo-deep-clean");
 const KIB: usize = 1024;
 /// Cargo only cleans an explicitly named target directory that carries this.
 const CACHE_TAG: &str = "Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo.\n";
@@ -86,7 +86,7 @@ impl Sandbox {
             .env("NO_COLOR", "1")
             .env_remove("CARGO_TARGET_DIR")
             .output()
-            .expect("run cargo-target-cleaner");
+            .expect("run cargo-deep-clean");
         Run::from(output)
     }
 
@@ -462,9 +462,9 @@ fn works_when_invoked_as_a_cargo_subcommand() {
     let sandbox = Sandbox::new();
     sandbox.built_crate("alpha", 4 * KIB);
 
-    // `cargo target-cleaner <args>` runs `cargo-target-cleaner target-cleaner <args>`.
+    // `cargo deep-clean <args>` runs `cargo-deep-clean deep-clean <args>`.
     let output = Command::new(BIN)
-        .arg("target-cleaner")
+        .arg("deep-clean")
         .arg(sandbox.root())
         .arg("--yes")
         .output()
@@ -701,7 +701,7 @@ mod interactive {
 
         session.wait_for("selected 3/3");
         let screen = session.screen();
-        assert!(screen.contains("CARGO TARGET CLEANER"), "{screen}");
+        assert!(screen.contains("CARGO DEEP CLEAN"), "{screen}");
         assert!(screen.contains("3 targets · 600.0 KiB"), "{screen}");
         let row = |name: &str| {
             screen

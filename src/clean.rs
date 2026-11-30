@@ -14,7 +14,7 @@ pub enum Cleaned {
 }
 
 pub fn cargo_clean(project: &Project) -> Cleaned {
-    // Set by cargo when we run as `cargo target-cleaner`.
+    // Set by cargo when we run as `cargo deep-clean`.
     let cargo = env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
     let mut command = Command::new(cargo);
     command

@@ -10,7 +10,7 @@ use super::palette::*;
 use super::picker::Picker;
 use crate::fmt::{display_path, fit_tail, human_age, human_size, pad_left, pad_right};
 
-const TITLE: &str = " CARGO TARGET CLEANER ";
+const TITLE: &str = " CARGO DEEP CLEAN ";
 const BORDER: Style = Style::fg(MID);
 const TITLE_STYLE: Style = Style::fg(BRIGHT).bold();
 const LABEL: Style = Style::fg(MID);
@@ -361,7 +361,7 @@ mod tests {
     fn picker_lists_targets_with_sizes_and_totals() {
         let mut picker = picker(&[3 * GIB, GIB]);
         let screen = render(&mut picker, 100, 30);
-        assert!(screen.contains("CARGO TARGET CLEANER"), "{screen}");
+        assert!(screen.contains("CARGO DEEP CLEAN"), "{screen}");
         assert!(screen.contains("root /root"), "{screen}");
         assert!(screen.contains("2 targets · 4.0 GiB"), "{screen}");
         assert!(

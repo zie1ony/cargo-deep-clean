@@ -1,11 +1,11 @@
-# cargo-target-cleaner
+# cargo-deep-clean
 
 Finds every cargo `target` directory under a folder, shows how much disk each
 one eats, lets you pick, and runs `cargo clean` on the ones you chose. With
 digital rain.
 
 ```
-╔═ CARGO TARGET CLEANER ═══════════════════════════════════════════════════════════╗
+╔═ CARGO DEEP CLEAN ═══════════════════════════════════════════════════════════════╗
 ║ root /Users/you/workspace                                  39 targets · 42.3 GiB ║
 ╟──────────────────────────────────────────────────────────────────────────────────╢
 ║ ▸ [x]    8.3 GiB  ██████████  odra/cspr-name-contracts                   20d ago ║
@@ -27,14 +27,14 @@ cargo install --path .
 ## Use
 
 ```sh
-cargo target-cleaner              # scan the current directory, pick, clean
-cargo target-cleaner ~/workspace  # scan somewhere else
-cargo target-cleaner --dry-run    # just list what is there
-cargo target-cleaner --yes        # clean everything found, no questions
-cargo target-cleaner --no-rain    # same interface, no animation
+cargo deep-clean              # scan the current directory, pick, clean
+cargo deep-clean ~/workspace  # scan somewhere else
+cargo deep-clean --dry-run    # just list what is there
+cargo deep-clean --yes        # clean everything found, no questions
+cargo deep-clean --no-rain    # same interface, no animation
 ```
 
-`cargo-target-cleaner` works as a standalone command too.
+`cargo-deep-clean` works as a standalone command too.
 
 | Key | Action |
 | --- | --- |

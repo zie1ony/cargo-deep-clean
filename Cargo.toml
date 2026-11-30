@@ -1,5 +1,5 @@
 [package]
-name = "cargo-target-cleaner"
+name = "cargo-deep-clean"
 version = "0.1.0"
 edition = "2024"
 description = "Find bloated cargo target directories and `cargo clean` the ones you pick"

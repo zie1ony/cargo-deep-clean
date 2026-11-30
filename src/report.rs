@@ -67,7 +67,7 @@ pub fn banner(paint: Paint, root: &Path) {
     println!(
         "  {} {} {}  {}",
         paint.dim("▓▒░"),
-        paint.bright("CARGO TARGET CLEANER"),
+        paint.bright("CARGO DEEP CLEAN"),
         paint.dim("░▒▓"),
         paint.green(&root.display().to_string()),
     );
